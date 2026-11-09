@@ -91,6 +91,12 @@ def update_binary(name, version, url, path, version_file):
 
 
 def update_umu():
+    # faugus-launcher-patched: when a system umu-run is in use (resolved in
+    # path_manager), skip downloading/updating the bundled binary entirely.
+    from faugus.path_manager import UMU_RUN, UMU_RUN_BUNDLED
+    if UMU_RUN != UMU_RUN_BUNDLED:
+        return
+
     version = get_latest_tag(UMU_VERSION_API)
     update_binary("UMU-Launcher", version, UMU_URL_TEMPLATE.format(version), UMU_RUN, UMU_VERSION_FILE)
 

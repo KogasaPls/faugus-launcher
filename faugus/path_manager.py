@@ -185,7 +185,11 @@ RUNNING_GAMES = PathManager.user_state('faugus-launcher/running-games.json')
 FILECHOOSER_FOLDERS_FILE = PathManager.user_state('faugus-launcher/filechooser_folders.json')
 ICONS_DIR = PathManager.user_data('faugus-launcher/icons')
 PROTON_CACHYOS = PathManager.system_data('steam/compatibilitytools.d/proton-cachyos-slr/')
-UMU_RUN = PathManager.user_data('faugus-launcher/umu-run')
+UMU_RUN_BUNDLED = PathManager.user_data('faugus-launcher/umu-run')
+# faugus-launcher-patched: prefer a system-provided umu-run (found on PATH) over
+# the binary Faugus downloads into the data dir. Falls back to the bundled path
+# when no system umu-run is installed.
+UMU_RUN = PathManager.find_binary('umu-run') or UMU_RUN_BUNDLED
 LEGENDARY = PathManager.user_data('faugus-launcher/legendary')
 LEGENDARY_CONFIG = PathManager.user_config('faugus-launcher/legendary')
 os.environ['LEGENDARY_CONFIG_PATH'] = LEGENDARY_CONFIG
